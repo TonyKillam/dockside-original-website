@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dockside Electronics Service, LLC — Mystic, CT</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#071728',
+            navySlate: '#0E233A',
+            marine: '#154B7A',
+            marineLight: '#286EA8',
+            teak: '#9C6234',
+            sand: '#D8B792',
+            paper: '#F5F6F8',
+            warmPaper: '#F4F2ED',
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'Inter', 'sans-serif'],
+            display: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body { font-family: 'DM Sans', 'Inter', sans-serif; color: #0B1928; background: #FFFFFF; }
+    h1, h2, h3, h4 { font-family: 'Inter', sans-serif; }
+    .hero-scrim {
+      background: linear-gradient(90deg, rgba(7,23,40,0.92) 0%, rgba(7,23,40,0.74) 48%, rgba(7,23,40,0.28) 100%);
+    }
+    .hero-mobile-scrim {
+      background: linear-gradient(180deg, rgba(7,23,40,0.72) 0%, rgba(7,23,40,0.88) 100%);
+    }
+    .tab-active {
+      background-color: #071728;
+      color: #FFFFFF;
+      border-color: #071728;
+    }
+    .step-active {
+      background-color: #071728;
+      color: #FFFFFF;
+      border-color: #071728;
+    }
+    .step-active .step-num {
+      color: #D8B792;
+    }
+    .modal-backdrop {
+      background: rgba(7, 23, 40, 0.88);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-marine selection:text-white">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-40 bg-navy/95 backdrop-blur border-b border-white/10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<!-- Brand -->
+<a class="flex items-center gap-3 shrink-0 group" href="#home">
+<img alt="Dockside Electronics Logo" class="h-12 w-auto object-contain" src="cdn/wsimg_extra/logo.jpg"/>
+<div class="leading-tight">
+<span class="block text-white font-display font-bold text-sm sm:text-base tracking-widest uppercase">Dockside Electronics</span>
+<span class="block text-white/70 text-[11px] tracking-[0.2em] uppercase">Mystic, Connecticut</span>
+</div>
+</a>
+<!-- Desktop Nav -->
+<nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-white/90">
+<a class="hover:text-sand transition-colors" href="#services">Services</a>
+<a class="hover:text-sand transition-colors" href="#projects">Installations</a>
+<a class="hover:text-sand transition-colors" href="#refit">Caliber 40LRC Refit</a>
+<a class="hover:text-sand transition-colors" href="#partners">Brands</a>
+<a class="hover:text-sand transition-colors" href="#about">About</a>
+<a class="hover:text-sand transition-colors" href="#contact">Contact</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center gap-2 text-white font-display font-bold text-sm hover:text-sand transition-colors px-3 py-2" href="tel:8605361919">
+<svg class="w-4 h-4 text-sand" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            860-536-1919
+          </a>
+<a class="hidden md:inline-flex items-center px-4 py-2.5 bg-teak hover:bg-[#85522a] text-white text-xs font-bold uppercase tracking-wider rounded transition-colors" href="#contact">
+            Request Service
+          </a>
+<button aria-label="Toggle Menu" class="lg:hidden inline-flex items-center justify-center p-2 rounded text-white/90 hover:text-white hover:bg-white/10" id="menuBtn" type="button">
+<svg class="w-6 h-6" fill="none" id="menuIconOpen" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg class="w-6 h-6 hidden" fill="none" id="menuIconClose" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</div>
+</div>
+<!-- Mobile Drawer -->
+<div class="hidden lg:hidden bg-navySlate border-t border-white/10 px-4 py-4 space-y-2" id="mobileMenu">
+<a class="mobile-link block py-2 text-white/90 hover:text-sand font-medium" href="#services">Services</a>
+<a class="mobile-link block py-2 text-white/90 hover:text-sand font-medium" href="#projects">Installations</a>
+<a class="mobile-link block py-2 text-white/90 hover:text-sand font-medium" href="#refit">Caliber 40LRC Refit</a>
+<a class="mobile-link block py-2 text-white/90 hover:text-sand font-medium" href="#partners">Brands</a>
+<a class="mobile-link block py-2 text-white/90 hover:text-sand font-medium" href="#about">About</a>
+<a class="mobile-link block py-2 text-white/90 hover:text-sand font-medium" href="#contact">Contact</a>
+<div class="pt-3 border-t border-white/10 flex flex-col gap-2">
+<a class="text-sand font-bold text-base" href="tel:8605361919">Call 860-536-1919</a>
+<a class="mobile-link inline-flex justify-center py-2.5 bg-teak text-white text-xs font-bold uppercase tracking-wider rounded" href="#contact">Request Service</a>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative bg-navy overflow-hidden min-h-[600px] lg:min-h-[680px] flex items-center" id="home">
+<img alt="Dual Garmin GPSMAP 7616 wood-trimmed helm installation by Dockside Electronics" class="absolute inset-0 w-full h-full object-cover object-center" src="cdn/dad_installs/1.jpg"/>
+<div class="hidden md:block absolute inset-0 hero-scrim"></div>
+<div class="md:hidden absolute inset-0 hero-mobile-scrim"></div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded border border-sand/40 bg-navy/60 text-sand text-xs font-bold uppercase tracking-[0.2em] mb-6">
+<span class="w-2 h-2 rounded-full bg-teak"></span>
+          Mystic Shipyard East · Since 1978
+        </div>
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.03] uppercase mb-5">
+          Top Marine Electronics.<br/>
+<span class="text-sand">Built for the Water.</span>
+</h1>
+<p class="text-lg sm:text-xl text-white/90 leading-relaxed max-w-xl mb-8">
+          Sales, professional installation, training, and service for Connecticut and New England boaters—from chartplotters and radar to complete offshore refits.
+        </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="px-6 py-3.5 bg-teak hover:bg-[#85522a] text-white font-bold text-sm uppercase tracking-wider rounded transition-colors" href="#contact">
+            Schedule a Consultation
+          </a>
+<a class="px-6 py-3.5 bg-white/10 hover:bg-white/20 border border-white/35 text-white font-bold text-sm uppercase tracking-wider rounded transition-colors" href="#projects">
+            View Installations
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Credibility Strip -->
+<section class="bg-navySlate border-y border-white/10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-white">
+<div class="border-l-2 border-teak pl-4">
+<div class="text-sand text-xs font-bold uppercase tracking-[0.18em]">Established</div>
+<div class="text-base font-semibold mt-0.5">Serving Boaters Since 1978</div>
+</div>
+<div class="border-l-2 border-teak pl-4">
+<div class="text-sand text-xs font-bold uppercase tracking-[0.18em]">Historic Project</div>
+<div class="text-base font-semibold mt-0.5">Restored Mayflower II Electronics</div>
+</div>
+<div class="border-l-2 border-teak pl-4">
+<div class="text-sand text-xs font-bold uppercase tracking-[0.18em]">Dealer Recognition</div>
+<div class="text-base font-semibold mt-0.5">GMDSS Certified · Raymarine Premier Dealer</div>
+</div>
+<div class="border-l-2 border-teak pl-4">
+<div class="text-sand text-xs font-bold uppercase tracking-[0.18em]">Direct Line</div>
+<div class="text-base font-semibold mt-0.5"><a class="hover:text-sand transition-colors" href="tel:8605361919">860-536-1919</a> · Open 9am–5pm</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-20 lg:py-24 bg-paper" id="services">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+<div class="max-w-2xl">
+<p class="text-teak text-xs font-bold uppercase tracking-[0.22em] mb-2">New Year. New Dash.</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight uppercase">Marine Electronics Services</h2>
+<p class="text-slate-600 mt-3 text-base sm:text-lg">Clean, dependable helm integration backed by more than four decades of hands-on installation and troubleshooting experience.</p>
+</div>
+<!-- Filter Tabs -->
+<div aria-label="Filter services" class="flex flex-wrap gap-2" role="tablist">
+<button class="svc-tab tab-active px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-300 transition-colors" data-svc-filter="all">All</button>
+<button class="svc-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-300 bg-white text-navy hover:border-navy transition-colors" data-svc-filter="nav">Navigation &amp; Radar</button>
+<button class="svc-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-300 bg-white text-navy hover:border-navy transition-colors" data-svc-filter="comms">Comms &amp; Offshore</button>
+<button class="svc-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-300 bg-white text-navy hover:border-navy transition-colors" data-svc-filter="service">Install &amp; Support</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="servicesGrid">
+<!-- Populated by JS -->
+</div>
+</div>
+</section>
+<!-- Featured Installations Gallery -->
+<section class="py-20 lg:py-24 bg-white" id="projects">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+<div class="max-w-2xl">
+<p class="text-marine text-xs font-bold uppercase tracking-[0.22em] mb-2">Recent Work</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight uppercase">Featured Installations</h2>
+<p class="text-slate-600 mt-3 text-base sm:text-lg">Actual helms, radar masts, and navigation suites installed and serviced by our team. Click any photo to inspect the equipment setup.</p>
+</div>
+<div aria-label="Filter installations" class="flex flex-wrap gap-2" role="tablist">
+<button class="proj-tab tab-active px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-300 transition-colors" data-proj-filter="all">All (11)</button>
+<button class="proj-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-300 bg-white text-navy hover:border-navy transition-colors" data-proj-filter="helms">Helms &amp; Displays</button>
+<button class="proj-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-300 bg-white text-navy hover:border-navy transition-colors" data-proj-filter="radar">Radar &amp; Starlink</button>
+<button class="proj-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-300 bg-white text-navy hover:border-navy transition-colors" data-proj-filter="historic">Historic &amp; Fleet</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid">
+<!-- Populated by JS -->
+</div>
+</div>
+</section>
+<!-- Flagship Refit Feature: 2002 Caliber 40LRC -->
+<section class="py-20 lg:py-24 bg-navy text-white" id="refit">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-5">
+<p class="text-sand text-xs font-bold uppercase tracking-[0.22em] mb-2">Featured Offshore Project</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-tight">
+            2002 Caliber 40LRC<br/>Offshore Refit
+          </h2>
+<p class="text-white/75 mt-4 text-base leading-relaxed">
+            Outfitting a family’s 2002 Caliber 40LRC for a year-long coastal and offshore cruise—covering practical equipment selection, helm ergonomics, and reliable offshore communications.
+          </p>
+<div class="mt-8 space-y-2.5" id="refitSteps">
+<!-- Populated by JS -->
+</div>
+</div>
+<div class="lg:col-span-7">
+<div class="bg-navySlate border border-white/15 rounded-lg p-7 sm:p-10 shadow-xl">
+<div class="flex items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+<div>
+<span class="text-sand text-xs font-bold uppercase tracking-[0.2em]" id="refitDetailNum">Chapter 01 of 05</span>
+<h3 class="text-2xl sm:text-3xl font-bold text-white mt-1" id="refitDetailTitle">Introduction to the Project</h3>
+</div>
+<span class="px-3 py-1.5 rounded bg-marine/40 border border-marineLight/40 text-xs font-semibold uppercase tracking-wider text-white/90 whitespace-nowrap">Caliber 40LRC</span>
+</div>
+<p class="text-white/90 text-base sm:text-lg leading-relaxed mb-7" id="refitDetailBody"></p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-white/10">
+<div class="bg-navy/70 rounded p-4 border border-white/10">
+<div class="text-sand text-xs font-bold uppercase tracking-wider mb-1">Key Focus</div>
+<div class="text-white font-medium text-sm sm:text-base" id="refitDetailFocus"></div>
+</div>
+<div class="bg-navy/70 rounded p-4 border border-white/10">
+<div class="text-sand text-xs font-bold uppercase tracking-wider mb-1">Equipment Highlight</div>
+<div class="text-white font-medium text-sm sm:text-base" id="refitDetailEquip"></div>
+</div>
+</div>
+<div class="mt-7 flex items-center justify-between gap-4">
+<button class="px-4 py-2 rounded border border-white/25 text-white/90 hover:bg-white/10 text-xs font-bold uppercase tracking-wider transition-colors" id="refitPrev" type="button">Previous Chapter</button>
+<button class="px-4 py-2 rounded bg-teak hover:bg-[#85522a] text-white text-xs font-bold uppercase tracking-wider transition-colors" id="refitNext" type="button">Next Chapter</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Latest Product Highlights -->
+<section class="py-16 bg-warmPaper border-b border-slate-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+<div>
+<p class="text-teak text-xs font-bold uppercase tracking-[0.22em] mb-1">Current Equipment Highlights</p>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-navy uppercase tracking-tight">Featured Product Lines</h2>
+</div>
+<a class="text-marine font-bold text-sm uppercase tracking-wider hover:text-navy transition-colors" href="#contact">Ask About Availability →</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+<div class="text-marine text-xs font-bold uppercase tracking-[0.18em] mb-2">Garmin</div>
+<h3 class="text-xl font-bold text-navy mb-2">Garmin 9000 Series</h3>
+<p class="text-slate-600 text-sm leading-relaxed">High-resolution multifunction glass-helm displays engineered for flagship navigation, radar, sonar, and integrated vessel control.</p>
+</div>
+<div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+<div class="text-marine text-xs font-bold uppercase tracking-[0.18em] mb-2">Raymarine</div>
+<h3 class="text-xl font-bold text-navy mb-2">Raymarine LightHouse 4</h3>
+<p class="text-slate-600 text-sm leading-relaxed">Streamlined operating system for Raymarine Axiom and HybridTouch displays with refined navigation workflows and expanded marine app support.</p>
+</div>
+<div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+<div class="text-marine text-xs font-bold uppercase tracking-[0.18em] mb-2">Night Vision</div>
+<h3 class="text-xl font-bold text-navy mb-2">Sionyx Night Vision</h3>
+<p class="text-slate-600 text-sm leading-relaxed">Color digital night vision cameras giving captains clearer low-light situational awareness along approaches, channels, and moorings.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Brands / Partners Strip -->
+<section class="py-16 bg-white" id="partners">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-[0.24em] mb-8">Trusted Marine Electronics Brands &amp; Systems</p>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">Garmin</div>
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">Raymarine</div>
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">B&amp;G</div>
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">Sionyx</div>
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">Iridium GO</div>
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">Icom VHF</div>
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">Mercury</div>
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">Ritchie</div>
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">Lewmar</div>
+<div class="py-4 px-3 rounded border border-slate-200 bg-paper font-display font-bold text-navy tracking-wider uppercase text-sm">Starlink Mounts</div>
+</div>
+<div class="mt-12 pt-10 border-t border-slate-200 text-left">
+<p class="text-teak text-xs font-bold uppercase tracking-[0.22em] mb-4 text-center">Regional Marina &amp; Boatyard Partners</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-sm text-slate-700">
+<div><strong class="text-navy block mb-1">Mystic</strong>Mystic Shipyard · Fort Rachel · Gwenmor · Masons Island · Mystic River · Seaport Marine</div>
+<div><strong class="text-navy block mb-1">Westerly</strong>Avondale · Frank Hall · Pier 65 · Watch Hill Boat Yard · Viking Marina</div>
+<div><strong class="text-navy block mb-1">Noank &amp; Stonington</strong>Noank Shipyard · Noank Village · Beebe Cove · Dodson Boatyard · Spicer’s</div>
+<div><strong class="text-navy block mb-1">Groton, Niantic &amp; More</strong>Pine Island · Shennecossett · Port Niantic · Three Belles · Crocker’s · Chester Point</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About & Seasonal Cards -->
+<section class="py-20 lg:py-24 bg-paper" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6">
+<p class="text-teak text-xs font-bold uppercase tracking-[0.22em] mb-2">About Dockside Electronics</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-navy uppercase tracking-tight mb-5">
+            Four Decades of Dependable Service in Mystic, CT
+          </h2>
+<p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+            Dockside Electronics is one of Connecticut’s most experienced marine electronics organizations. For over 40 years, we have represented the top names in marine electronics with a strong reputation across the region.
+          </p>
+<p class="text-slate-700 text-base leading-relaxed mb-6">
+            Whether on the water or dockside, your systems need to work reliably and accurately. From providing and installing electronics for the restored <strong>Mayflower II</strong> to earning <strong>Raymarine’s 2017 Premier Dealer of the Year</strong>, our team focuses on clean craftsmanship and long-term support.
+          </p>
+<div class="rounded-lg overflow-hidden border border-slate-200 shadow-sm mb-5">
+<img alt="Aerial view of Mystic Shipyard East" class="w-full h-44 object-cover" src="cdn/wsimg_extra/mystic-shipyard-arial-east.jpg"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-5 rounded-lg border border-slate-200">
+<div class="text-marine font-display font-extrabold text-2xl">45+ yrs</div>
+<div class="text-slate-600 text-sm mt-1">Serving boaters since 1978</div>
+</div>
+<div class="bg-white p-5 rounded-lg border border-slate-200">
+<div class="text-marine font-display font-extrabold text-2xl">GMDSS</div>
+<div class="text-slate-600 text-sm mt-1">Certified · Live AIS Station</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 space-y-6">
+<div class="bg-navy text-white rounded-lg p-7 sm:p-8 border border-white/10">
+<div class="text-sand text-xs font-bold uppercase tracking-[0.2em] mb-2">Seasonal Scheduling</div>
+<h3 class="text-2xl font-bold mb-2">Fall &amp; Winter Electrical Upgrades</h3>
+<p class="text-white/80 text-sm sm:text-base leading-relaxed mb-5">
+              Plan your helm upgrade ahead of launch season. Book dash redesigns, radar installations, chartplotter replacements, autopilot integration, and electrical work during the off-season.
+            </p>
+<a class="inline-flex items-center text-sand font-bold text-sm uppercase tracking-wider hover:text-white transition-colors" href="#contact">Schedule Your Winter Slot →</a>
+</div>
+<div class="bg-white rounded-lg p-7 sm:p-8 border border-slate-200 shadow-sm">
+<div class="text-marine text-xs font-bold uppercase tracking-[0.2em] mb-2">Gift Cards Available</div>
+<h3 class="text-2xl font-bold text-navy mb-2">Gift the Boating Experience</h3>
+<p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+              Dockside Electronics gift cards can be redeemed toward marine parts and accessories—ideal for the boater on your list.
+            </p>
+<a class="inline-flex items-center text-marine font-bold text-sm uppercase tracking-wider hover:text-navy transition-colors" href="#contact">Inquire About Gift Cards →</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-20 lg:py-24 bg-white" id="contact">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<div class="lg:col-span-5">
+<p class="text-teak text-xs font-bold uppercase tracking-[0.22em] mb-2">Get in Touch</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-navy uppercase tracking-tight mb-5">Talk With Our Team</h2>
+<p class="text-slate-600 text-base leading-relaxed mb-8">
+            Ready to upgrade your dash, schedule a seasonal service, or ask about equipment compatibility? Call us directly or send a message with your boat details and phone number.
+          </p>
+<div class="space-y-5 bg-navy text-white rounded-lg p-7">
+<div>
+<div class="text-sand text-xs font-bold uppercase tracking-[0.2em] mb-1">Phone</div>
+<a class="text-2xl sm:text-3xl font-display font-extrabold hover:text-sand transition-colors" href="tel:8605361919">860-536-1919</a>
+</div>
+<div class="border-t border-white/15 pt-4">
+<div class="text-sand text-xs font-bold uppercase tracking-[0.2em] mb-1">Email</div>
+<a class="text-base sm:text-lg font-medium hover:text-sand transition-colors break-all" href="mailto:tim@dockside-electronics.com">tim@dockside-electronics.com</a>
+</div>
+<div class="border-t border-white/15 pt-4">
+<div class="text-sand text-xs font-bold uppercase tracking-[0.2em] mb-1">Location</div>
+<div class="text-base text-white/90">18 Stafford Street<br/>Mystic, CT 06355</div>
+</div>
+<div class="border-t border-white/15 pt-4 grid grid-cols-1 gap-2.5 text-sm">
+<div class="text-sand text-xs font-bold uppercase tracking-[0.2em]">Direct Team Contacts</div>
+<div><strong class="text-white">Sales — Tim Killam:</strong> <span class="text-white/80">Ext. 101 · tim@dockside-electronics.com</span></div>
+<div><strong class="text-white">Service — Ham:</strong> <span class="text-white/80">Ext. 103 · service@dockside-electronics.com</span></div>
+<div><strong class="text-white">Office — Sarah:</strong> <span class="text-white/80">Ext. 102 · office@dockside-electronics.com</span></div>
+</div>
+<div class="border-t border-white/15 pt-4 flex items-center justify-between text-sm text-white/90">
+<span><strong class="text-sand uppercase text-xs tracking-wider block mb-0.5">Hours</strong>Mon–Fri · 9:00 AM – 5:00 PM</span>
+<span class="text-right"><strong class="text-sand uppercase text-xs tracking-wider block mb-0.5">Fax</strong>860-536-9272</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7">
+<form class="bg-paper border border-slate-200 rounded-lg p-7 sm:p-10 space-y-5" id="contactForm">
+<h3 class="text-xl font-bold text-navy mb-2">Drop Us a Line</h3>
+<p class="text-slate-600 text-sm mb-4">Please include your phone number so our team can reach you directly.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5" for="cName">Name *</label>
+<input class="w-full px-4 py-3 rounded border border-slate-300 bg-white text-navy focus:outline-none focus:ring-2 focus:ring-marine" id="cName" placeholder="Your full name" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5" for="cPhone">Phone Number *</label>
+<input class="w-full px-4 py-3 rounded border border-slate-300 bg-white text-navy focus:outline-none focus:ring-2 focus:ring-marine" id="cPhone" placeholder="(860) 555-0199" required="" type="tel"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5" for="cEmail">Email *</label>
+<input class="w-full px-4 py-3 rounded border border-slate-300 bg-white text-navy focus:outline-none focus:ring-2 focus:ring-marine" id="cEmail" placeholder="you@example.com" required="" type="email"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5" for="cService">Service Needed</label>
+<select class="w-full px-4 py-3 rounded border border-slate-300 bg-white text-navy focus:outline-none focus:ring-2 focus:ring-marine" id="cService">
+<option value="Complete Electronics Upgrade">Complete Electronics Upgrade</option>
+<option value="GPS &amp; Chartplotter Installation">GPS &amp; Chartplotter Installation</option>
+<option value="Marine Radar Installation / Service">Marine Radar Installation / Service</option>
+<option value="Autopilot / Fishfinder">Autopilot / Fishfinder</option>
+<option value="Offshore Comms / Starlink Mount">Offshore Comms / Starlink Mount</option>
+<option value="Electronics Training / Troubleshooting">Electronics Training / Troubleshooting</option>
+<option value="Gift Card Inquiry">Gift Card Inquiry</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5" for="cMessage">Vessel &amp; Project Details</label>
+<textarea class="w-full px-4 py-3 rounded border border-slate-300 bg-white text-navy focus:outline-none focus:ring-2 focus:ring-marine" id="cMessage" placeholder="Tell us about your boat, current electronics, and goals for the upcoming season..." rows="4"></textarea>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+<button class="px-7 py-3.5 bg-marine hover:bg-navy text-white font-bold text-sm uppercase tracking-wider rounded transition-colors" type="submit">
+                Send Inquiry
+              </button>
+<span class="text-xs text-slate-500">Preview mode: form validates locally. Call 860-536-1919 for immediate assistance.</span>
+</div>
+<div class="hidden rounded-lg bg-emerald-50 border border-emerald-200 p-4 text-emerald-900 text-sm" id="formSuccess">
+<strong>Inquiry prepared.</strong> Thanks, <span id="confirmName"></span>—in production, this submits straight to <span class="font-semibold">tim@dockside-electronics.com</span>. For urgent scheduling, call <span class="font-semibold">860-536-1919</span>.
+            </div>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-navy text-white/75 border-t border-white/10 py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/10">
+<div class="flex items-center gap-3">
+<img alt="Dockside Electronics" class="h-12 w-auto" src="cdn/wsimg_extra/logo.jpg"/>
+<div>
+<div class="text-white font-display font-bold tracking-widest uppercase text-sm">Dockside Electronics Service, LLC</div>
+<div class="text-xs tracking-wider text-white/60 mt-0.5">18 Stafford Street, Mystic, CT 06355 · 860-536-1919</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-6 text-xs font-semibold uppercase tracking-wider text-white/80">
+<a class="hover:text-sand transition-colors" href="#services">Services</a>
+<a class="hover:text-sand transition-colors" href="#projects">Installations</a>
+<a class="hover:text-sand transition-colors" href="#refit">Caliber 40LRC</a>
+<a class="hover:text-sand transition-colors" href="#about">About</a>
+<a class="hover:text-sand transition-colors" href="#contact">Contact</a>
+</div>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row justify-between gap-4 text-xs text-white/55">
+<span>© Dockside Electronics Service, LLC · Mystic, Connecticut · Top Marine Electronics Since 1978</span>
+<span>tim@dockside-electronics.com</span>
+</div>
+</div>
+</footer>
+<!-- Lightbox Modal -->
+<div aria-labelledby="lbTitle" aria-modal="true" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" id="lightbox" role="dialog">
+<div class="relative bg-navy border border-white/15 rounded-lg max-w-4xl w-full overflow-hidden shadow-2xl">
+<button aria-label="Close modal" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-navy/80 hover:bg-teak text-white flex items-center justify-center transition-colors" id="lbClose" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<div class="bg-black flex items-center justify-center max-h-[65vh] overflow-hidden">
+<img alt="" class="w-full max-h-[65vh] object-contain" id="lbImg" src=""/>
+</div>
+<div class="p-6 sm:p-7">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<span class="text-sand text-xs font-bold uppercase tracking-[0.2em]" id="lbCat"></span>
+<span class="text-white/50 text-xs uppercase tracking-wider">GPS coordinates obscured for privacy</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2" id="lbTitle"></h3>
+<p class="text-white/80 text-sm sm:text-base leading-relaxed" id="lbDesc"></p>
+</div>
+</div>
+</div>
+<script>
+    const servicesData = [
+      { cat: 'nav', tag: 'Navigation', title: 'GPS & Chartplotters', desc: 'Single and dual-display multifunction chartplotters cleanly flush-mounted and networked for reliable coastal and offshore navigation.' },
+      { cat: 'nav', tag: 'Radar', title: 'Marine Radar Systems', desc: 'Enclosed radome and open-array radar installations with mast mounting, precise alignment, and helm integration.' },
+      { cat: 'nav', tag: 'Sonar', title: 'Fishfinders & Autopilot', desc: 'Transducer selection, fishfinder setup, and dependable autopilot systems calibrated to your vessel and steering setup.' },
+      { cat: 'comms', tag: 'Offshore', title: 'Offshore Communications', desc: 'Practical offshore communications setups including VHF radios, AIS integration, and PredictWind / Iridium GO configurations.' },
+      { cat: 'comms', tag: 'Connectivity', title: 'Starlink Mounts', desc: 'Clean, weather-tight exterior Starlink mounting solutions rigged for marine durability and clear sky visibility.' },
+      { cat: 'service', tag: 'Full Service', title: 'Sales, Installation & Training', desc: 'Complete marine electronics sales, professional installations, hands-on operator training, troubleshooting, and seasonal upgrades.' },
+      { cat: 'comms', tag: 'Electrical', title: 'AC/DC, Solar & Power Systems', desc: 'Rewiring, outlets, monitoring, and marine solar panel installations featuring Victron Energy, Go Power, and Scanstrut Marine Power.' },
+      { cat: 'service', tag: 'Lighting & Audio', title: 'Lighting, Cameras & Audio', desc: 'Underwater, spreader, hull, and interior lighting, thermal/cockpit/bridge cameras, marine audio, Bluetooth, and satellite TV.' },
+      { cat: 'service', tag: 'Custom Shop', title: 'CNC Cutting Service', desc: 'Precision in-house CNC panel cutting for clean, custom-fitted helm dashes and switch panels.' },
+    ];
+
+    const projectsData = [
+      {
+        id: 'p5', cat: 'helms',
+        src: 'cdn/wsimg_extra/all four displays.jpg',
+        label: 'Hero Installation',
+        title: 'Garmin GPSMAP 7616 Dual Helm',
+        short: 'Wood-trimmed dual display helm with active radar and chart navigation.',
+        desc: 'Two Garmin GPSMAP 7616 displays mounted cleanly into a varnished wood helm. The left screen displays active marine radar with strong returns while the right displays chart and satellite navigation, paired with Garmin repeater/autopilot units and steering controls.'
+      },
+      {
+        id: 'p2', cat: 'radar',
+        src: 'cdn/dad_installs/2.jpg',
+        label: 'Active Marine Radar',
+        title: 'Overhead Garmin Radar Display',
+        short: 'Flush-mounted overhead touchscreen displaying live circular radar returns.',
+        desc: 'An overhead Garmin multifunction touchscreen displaying active marine radar with clear red and orange target returns. Precise GPS coordinate digits are obscured for privacy while preserving legitimate radar returns and display data.'
+      },
+      {
+        id: 'p3', cat: 'helms',
+        src: 'cdn/dad_installs/3.jpg',
+        label: 'Dual Chartplotters',
+        title: 'Pursuit Dual Garmin Displays',
+        short: 'Side-by-side nautical chart displays above Pursuit gauges and switches.',
+        desc: 'Dual Garmin multifunction displays showing detailed nautical charts cleanly integrated above the Pursuit switch and gauge panel. Configured here for GPS navigation and chartplotting (Xmit Off). Precise GPS coordinates are obscured.'
+      },
+      {
+        id: 'p4', cat: 'helms',
+        src: 'cdn/dad_installs/4.jpg',
+        label: 'Raymarine Helm',
+        title: 'Freedom 307 HybridTouch Suite',
+        short: 'Woodgrain panel with Raymarine HybridTouch display and VHF/controller.',
+        desc: 'A Freedom 307 helm featuring woodgrain switch panel trim, a Raymarine HybridTouch navigation display, Yamaha protective cover, and integrated Raymarine VHF radio and helm controller.'
+      },
+      {
+        id: 'p1', cat: 'helms',
+        src: 'cdn/dad_installs/5.jpg',
+        label: 'Integrated Controls',
+        title: 'Complete Helm Controls & Covers',
+        short: 'Screens under protective sun covers with Mercury, Ritchie, Lewmar & Icom.',
+        desc: 'A fully outfitted helm with three displays protected under Raymarine, R, and Mercury sun covers—integrated alongside a Ritchie compass, Lewmar chain counter, joystick/throttle control, rocker switches, and an Icom VHF radio.'
+      },
+      {
+        id: 'p6', cat: 'radar',
+        src: 'cdn/dad_installs/6.jpg',
+        label: 'Exterior Radar',
+        title: 'Garmin Open-Array Radar & Mast',
+        short: 'Open-array radar scanner cleanly mounted on a white mast above the harbor.',
+        desc: 'An exterior Garmin open-array radar scanner installed on a custom white radar mast, delivering clean deck lines, reliable weather-sealed rigging, and elevated scanner placement.'
+      },
+      {
+        id: 'p7', cat: 'radar',
+        src: 'cdn/dad_installs/7.jpg',
+        label: 'Enclosed Radome',
+        title: 'Compact Garmin Pilothouse Dome',
+        short: 'Low-profile white enclosed dome radar on a pilothouse roof.',
+        desc: 'A compact white Garmin enclosed dome radar cleanly installed on the roof of a pilothouse boat—an ideal low-profile radar configuration tailored to the vessel’s proportions.'
+      },
+      {
+        id: 'p8', cat: 'historic',
+        src: 'cdn/wsimg_extra/Mayflower II a.jpg',
+        label: 'Historic Restoration',
+        title: 'Mayflower II Electronics',
+        short: 'Provided and installed marine electronics for the restored Mayflower II.',
+        desc: 'Dockside Electronics had the privilege of providing and installing the marine electronics suite aboard the restored historic Mayflower II.'
+      },
+      {
+        id: 'p9', cat: 'historic',
+        src: 'cdn/wsimg_extra/COMMERCIAL RADAR BY DOCKSIDE.jpg',
+        label: 'Public Safety Fleet',
+        title: 'Watch Hill Fire Vessel',
+        short: 'Dependable marine electronics supporting regional fire & rescue craft.',
+        desc: 'Public-safety and commercial vessels rely on accurate navigation, communications, and radar systems installed and serviced by our Mystic team.'
+      },
+      {
+        id: 'p10', cat: 'radar',
+        src: 'cdn/wsimg_extra/WATCH HILL FIRE BEAUTIFUL DAY.jpg',
+        label: 'Starlink Marine',
+        title: 'Starlink Onboard Installation',
+        short: 'High-speed offshore internet cleanly mounted for marine reliability.',
+        desc: 'Stay connected offshore with professionally rigged Starlink marine installations—ideal for weather downloads, remote work, and streaming.'
+      },
+      {
+        id: 'p11', cat: 'historic',
+        src: 'cdn/wsimg_extra/uss_indiana.jpg',
+        label: 'Mystic Showroom',
+        title: 'Interactive Display Showroom',
+        short: 'Test live Garmin, Raymarine, and marine electronics displays in Mystic.',
+        desc: 'Visit our Mystic Shipyard East showroom to compare current multifunction displays, audio gear, and marine electronics side-by-side with our team.'
+      },
+    ];
+
+    const refitChapters = [
+      {
+        num: '01',
+        title: 'Introduction to the Project',
+        body: 'Documenting the complete fall and winter electronics refit of a 2002 Caliber 40LRC—outfitted for a family’s year-long coastal and offshore cruise with a practical focus on real-world reliability.',
+        focus: 'System planning & real-world usability',
+        equip: '2002 Caliber 40LRC full vessel refit'
+      },
+      {
+        num: '02',
+        title: 'Placement Decisions',
+        body: 'Walking through every step of equipment selection and physical placement aboard—balancing technical capability with sightlines, ergonomics, and day-to-day crew feedback.',
+        focus: 'Ergonomics & practical helm layout',
+        equip: 'Multi-station navigation & control'
+      },
+      {
+        num: '03',
+        title: 'Helm Pod & B&G Suite',
+        body: 'As the winter refit progressed, a new helm pod was selected and professionally fitted with new B&G navigation equipment for clear helm visibility underway.',
+        focus: 'Weather-ready cockpit integration',
+        equip: 'Custom helm pod with B&G equipment'
+      },
+      {
+        num: '04',
+        title: 'Choosing Offshore Communications',
+        body: 'A practical breakdown of offshore communication options—comparing reliability, coverage, weather access, and vessel crew needs beyond coastal cell service.',
+        focus: 'Offshore safety & weather routing',
+        equip: 'Multi-layer offshore comms plan'
+      },
+      {
+        num: '05',
+        title: 'PredictWind / Iridium GO',
+        body: 'For this voyage, a PredictWind and Iridium GO communications setup was selected and installed to support dependable offshore weather downloads and messaging.',
+        focus: 'Offshore weather & messaging',
+        equip: 'PredictWind & Iridium GO setup'
+      }
+    ];
+
+    // Render Services
+    function renderServices(filter = 'all') {
+      const grid = document.getElementById('servicesGrid');
+      const items = filter === 'all' ? servicesData : servicesData.filter(s => s.cat === filter);
+      grid.innerHTML = items.map(s => `
+        <div class="bg-white rounded-lg p-7 border border-slate-200 hover:border-marine/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="text-teak text-xs font-bold uppercase tracking-[0.2em] mb-2">${s.tag}</div>
+            <h3 class="text-xl font-bold text-navy mb-2.5">${s.title}</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${s.desc}</p>
+          </div>
+          <a href="#contact" class="mt-5 inline-flex items-center text-marine font-bold text-xs uppercase tracking-wider hover:text-navy transition-colors">Ask About This Service →</a>
+        </div>
+      `).join('');
+    }
+
+    // Render Projects
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projectsGrid');
+      const items = filter === 'all' ? projectsData : projectsData.filter(p => p.cat === filter);
+      grid.innerHTML = items.map(p => `
+        <button type="button" data-proj-id="${p.id}" class="proj-card group text-left bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-marine shadow-sm hover:shadow-lg transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-navy">
+            <img src="${p.src}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-teak text-[11px] font-bold uppercase tracking-[0.2em] mb-1">${p.label}</div>
+              <h3 class="text-lg font-bold text-navy group-hover:text-marine transition-colors mb-1.5">${p.title}</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">${p.short}</p>
+            </div>
+            <div class="mt-4 text-xs font-bold uppercase tracking-wider text-marine">View Details →</div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.proj-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = projectsData.find(x => x.id === btn.dataset.projId);
+          if (!item) return;
+          document.getElementById('lbImg').src = item.src;
+          document.getElementById('lbImg').alt = item.title;
+          document.getElementById('lbCat').textContent = item.label;
+          document.getElementById('lbTitle').textContent = item.title;
+          document.getElementById('lbDesc').textContent = item.desc;
+          document.getElementById('lightbox').classList.remove('hidden');
+        });
+      });
+    }
+
+    // Render Refit Timeline
+    let activeChapter = 0;
+    function renderRefit() {
+      const stepsEl = document.getElementById('refitSteps');
+      stepsEl.innerHTML = refitChapters.map((c, idx) => `
+        <button type="button" data-ch="${idx}" class="ch-btn w-full text-left px-4 py-3.5 rounded border transition-all flex items-center gap-3.5 ${idx === activeChapter ? 'step-active' : 'bg-white/5 border-white/15 text-white/80 hover:bg-white/10'}">
+          <span class="step-num font-display font-bold text-sm ${idx === activeChapter ? 'text-sand' : 'text-white/50'}">${c.num}</span>
+          <span class="font-semibold text-sm sm:text-base">${c.title}</span>
+        </button>
+      `).join('');
+
+      const ch = refitChapters[activeChapter];
+      document.getElementById('refitDetailNum').textContent = `Chapter ${ch.num} of 05`;
+      document.getElementById('refitDetailTitle').textContent = ch.title;
+      document.getElementById('refitDetailBody').textContent = ch.body;
+      document.getElementById('refitDetailFocus').textContent = ch.focus;
+      document.getElementById('refitDetailEquip').textContent = ch.equip;
+
+      stepsEl.querySelectorAll('.ch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeChapter = Number(btn.dataset.ch);
+          renderRefit();
+        });
+      });
+    }
+
+    document.getElementById('refitPrev').addEventListener('click', () => {
+      activeChapter = (activeChapter - 1 + refitChapters.length) % refitChapters.length;
+      renderRefit();
+    });
+    document.getElementById('refitNext').addEventListener('click', () => {
+      activeChapter = (activeChapter + 1) % refitChapters.length;
+      renderRefit();
+    });
+
+    // Service Filter Tabs
+    document.querySelectorAll('.svc-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.svc-tab').forEach(t => {
+          t.classList.remove('tab-active');
+          t.classList.add('bg-white', 'text-navy');
+        });
+        tab.classList.add('tab-active');
+        tab.classList.remove('bg-white', 'text-navy');
+        renderServices(tab.dataset.svcFilter);
+      });
+    });
+
+    // Project Filter Tabs
+    document.querySelectorAll('.proj-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.proj-tab').forEach(t => {
+          t.classList.remove('tab-active');
+          t.classList.add('bg-white', 'text-navy');
+        });
+        tab.classList.add('tab-active');
+        tab.classList.remove('bg-white', 'text-navy');
+        renderProjects(tab.dataset.projFilter);
+      });
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('menuIconOpen');
+    const iconClose = document.getElementById('menuIconClose');
+    menuBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !hidden);
+      iconClose.classList.toggle('hidden', hidden);
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Lightbox close
+    document.getElementById('lbClose').addEventListener('click', () => {
+      document.getElementById('lightbox').classList.add('hidden');
+    });
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.add('hidden');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.add('hidden');
+      }
+    });
+
+    // Contact Form handler
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      document.getElementById('confirmName').textContent = name || 'there';
+      document.getElementById('formSuccess').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Initial render
+    renderServices('all');
+    renderProjects('all');
+    renderRefit();
+  </script>
+</body>
+</html>
